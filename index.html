@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>EP4 — WIND</title>
+<style>
+  :root{--bg:#0c0e13;--panel:#151823;--line:#2a3040;--ink:#e9ecf2;--muted:#8b93a6;
+    --mina:#ff6b6b;--toba:#7fd6a0;--gold:#ffd54a;}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(130% 100% at 50% 0%,#171b27 0%,var(--bg) 60%);color:var(--ink);
+    font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;height:100%;overflow:hidden;}
+  #top{width:100%;max-width:720px;padding:12px 18px 8px;text-align:center}
+  #top h1{margin:0;font-size:16px;letter-spacing:4px;color:#dfe3ea;font-weight:700}
+  #stage{width:100%;max-width:720px;flex:1;display:flex;flex-direction:column;min-height:0;padding:0 14px 10px;cursor:pointer}
+  #log{flex:1;overflow-y:auto;padding:10px 4px 6px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+  .row{display:flex}.row.L{justify-content:flex-start}.row.R{justify-content:flex-end}.row.C{justify-content:center}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .narr{align-self:stretch;padding:4px 6px 4px 16px;border-left:3px solid rgba(139,147,166,.5);
+        color:#c6cdda;font-style:italic;line-height:1.75;font-size:15px;white-space:pre-wrap;animation:rise .22s ease}
+  .narr .ntag{display:block;font-style:normal;font-size:11px;font-weight:800;margin-bottom:4px;letter-spacing:1px}
+  .news{align-self:stretch;background:#0f1620;border:1px solid #2a4a5a;border-radius:12px;padding:13px 16px;
+        line-height:1.8;font-size:13.5px;color:#bfe0ea;white-space:pre-wrap;animation:rise .22s ease}
+  .news .ntag{display:block;font-size:12px;font-weight:800;color:#5fc8e0;margin-bottom:7px;letter-spacing:2px}
+  .bubble{position:relative;max-width:82%;background:var(--panel);border:1px solid var(--line);
+          border-left:4px solid var(--line);border-radius:12px;padding:10px 14px;animation:rise .22s ease}
+  .row.R .bubble{border-left:1px solid var(--line);border-right:4px solid var(--line)}
+  .bubble .name{font-size:12px;font-weight:800;margin-bottom:3px}
+  .bubble .txt{font-size:15px;line-height:1.65;color:#eef1f6;white-space:pre-wrap}
+  .epcard{align-self:center;margin:18px 0;text-align:center;padding:22px 30px;border:1px solid #3a4a40;
+          border-radius:14px;background:linear-gradient(180deg,#101a14,#0d130e);animation:fade 1s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .epcard .ne{font-size:12px;letter-spacing:5px;color:var(--muted);font-weight:700}
+  .epcard .ti{font-size:30px;letter-spacing:6px;color:#d8ffe8;font-weight:800;margin-top:8px;text-shadow:0 0 24px rgba(127,214,160,.35)}
+  #hint{height:22px;text-align:center;color:var(--muted);font-size:12px;padding-top:2px;user-select:none;animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
+</style>
+</head>
+<body>
+  <div id="top"><h1>EP4 &mdash; WIND</h1></div>
+  <div id="stage"><div id="log"></div><div id="hint">▼ 클릭하여 계속</div></div>
+<script>
+const STORY=[
+ {news:`속보를 전해 드립니다. 오늘, 일본 정부와 경찰은 『이능력자』의 존재를 밝혔습니다. 이능력자는 특이한 능력을 보유하고 있어, 과학의 범주를 넘어선 현상을 일으킵니다. 경찰은 이전부터 이능력자의 존재를 인지하고 있었지만, 세상에 공표하지 않았습니다. 그러나, 경찰서에서 일어난 사건을 계기로, 공표에 나선 모양입니다. 이전부터 불가사의한 현상이 일어난 사건에 관해서도, 이 이능력자가 일으켰을 가능성이 높다고 여겨지고 있습니다. 경찰은 은폐하고 있던 사실, 그리고 현재, 이능력자가 폭동을 일으키고 있는 건에 관하여, 추후 다시 기자회견을 열겠다는 성명을 냈습니다.`},
+ {n:`나는 정신을 차려 보니, 마가츠카미의 아지트로 옮겨져 있었다.`, by:"카자마 미나토"},
+ {n:`라디오에서 흐르는 뉴스를 들으며, 욱신거리는 머리를 문지르며 몸을 일으킨다. 기억이 점점 돌아온다.`, by:"카자마 미나토"},
+ {n:`……그것은 한순간의 일이었다. 순식간에 가까이 있던 건물이 날아가고, 지면이 일그러져, 경찰서가 있었을 장소에는, 아무것도 존재하지 않았다. 방금까지 이야기하던 사람들은, 누구도, 살아 있지 않을 것이다.`, by:"카자마 미나토"},
+ {n:`그리고 내 곁으로…… 그…… 토바 카나우가 다가왔다.`, by:"카자마 미나토"},
+ {n:`조금 전의 현상은, 그의 이능…… 『결의』이다. 타인의 이능을 일시적으로 쓸 수 있는 것으로, 방금 이능은, 카나우 씨의 은인(카고세 마가츠)의 능력이었을 터다.`, by:"카자마 미나토"},
+ {n:`그는 자조하는 듯한, 그러면서도 모든 것에 절망해 버린 듯한 눈을 하고 있었다.`, by:"카자마 미나토"},
+ {s:"토바 카나우", t:`결국, 우리…… 이능력자는, 누구에게도 받아들여지지 못하고, 이런 운명을 더듬어 가고 마는 거군요.`},
+ {n:`카나우 씨와 나 이외에 아무도 없는 창고는, 우리의 목소리를 잘 울려 퍼뜨렸다. ……그의 눈동자를 보고 있으면, 과거의 사건의 이능력자들을 떠올린다.`, by:"카자마 미나토"},
+ {n:`유원지에서 만난, 폭탄마인 여성. 극장에서 만난, 변신 능력을 가진 배우. 그리고, 경찰서에서 만난, 이능력자들.`, by:"카자마 미나토"},
+ {n:`그들은, 모두 불행한 결말을 더듬었다. 토오루 씨도, 카구야 씨도, 카쵸우 씨도…… 이능력자는, 쭉, 쭉, 괴로운 마음을 안고 있다.`, by:"카자마 미나토"},
+ {s:"토바 카나우", t:`이제 끝냅시다. 전원이 『평범』해지면, 이런 일은 일어나지 않습니다. 이건 에필로그이며, 우리 이능력자의, 오프닝인 것입니다. 저도 바라지 않았지만…… 이능력자와 무능력자의, 전면전쟁이 될 것 같네요.`},
+ {s:"카자마 미나토", t:`……카나우 씨는, 그걸로 괜찮은 겁니까? 저는 싫습니다. 저는 나가부츠에서, 이능력자가 일으킨 사건을 몇 번이고 겪어 왔습니다. 그래도, 그건 이능력자가 스스로의 능력에 취해, 제어하지 못했기에 일어나 버린 사건입니다. 이능력자를 통솔하고, 그리고 그들을 다스리는 사람들이 있었다면, 결코 이런 일은 되지 않았을 터입니다! 우리는 노력했습니다. 방식은 틀리지 않았어요! ……그래도! 조금만 더 잘했더라면, 이런 결말은 되지 않았을 터인데요!`},
+ {s:"토바 카나우", t:`하지만, 이미 모든 게, 끝나 버린 일입니다. 미나토.`},
+ {s:"카자마 미나토", t:`싫어……! 그래도 저는 인정하고 싶지 않아요! 이런 에필로그는 싫어요!`},
+ {n:`그때, 나는 미나토에게서 능력을 느꼈다.`, by:"토바 카나우"},
+ {s:"토바 카나우", t:`미나토…… 너는, 능력이 개화한 거구나? 너의 능력은…… 『시간 역행』!? 즉, 타임 리프인 거야……!?`},
+ {s:"카자마 미나토", t:`카나우 씨. 당신의 이능은, 타인의 이능을 쓸 수 있는 것이죠? 다만, 쓸 수 있는 것은 '서로 신뢰하는 동료'의 이능이라는 제약이 있고, 장시간 함께 지낼 필요도 있었을 터…….`},
+ {s:"카자마 미나토", t:`그래도 저는, 마가츠카미에서 당신과 함께 10년을 지낸 과거가 있습니다. 그리고, 당신을, 미래를 좋게 하고 싶다고 생각하는 동료라고 믿고 있어요! 카나우 씨! 부디, 저의 능력을 써서, 함께 과거로 돌아가 주세요! 저는 나가부츠에서 이능력자를 구하겠습니다! 당신은 이능력자들을 통솔해 주세요! 두 사람이 노력하면, 전면전쟁은 피할 수 있을 터예요! 몇 번이고 반복해서……, 반드시, 이능력자 전원이 불행해지지 않는, 지극히 『평범』한, 해피엔드를 맞이합시다!`},
+ {s:"토바 카나우", t:`……. 정말. ……그런 말을 들어 버리면, 하지 않으면 직성이 안 풀리지 않습니까. 좋습니다. 『평범』한 엔딩…… 마음에 들었어요. 반드시, 성취해 봅시다.`},
+ {n:`우리는 능력을 써서, 과거로 돌아갔다.`, by:"카자마 미나토"},
+ {n:`카나우 씨는 마가츠카미의 리더로서, 사회의 뒤에서 이능력자들을 통솔하고, 나는 나가부츠의 일원으로서, 이능자가 일으키는 사건을 막는다. 그러려면…… 몇 번이고 다시 해 보이겠다.`, by:"카자마 미나토"},
+ {n:`내가…… 이 결말을 바꿔 보이겠다.`, by:"카자마 미나토"},
+ {ep:`WIND`},
+];
+const SPK={ "카자마 미나토":{c:"var(--mina)",side:"L"}, "토바 카나우":{c:"var(--toba)",side:"R"} };
+function spk(n){ return SPK[n]||{c:"#b8c0cc",side:"C"}; }
+const log=document.getElementById('log'),stage=document.getElementById('stage'),hint=document.getElementById('hint');
+let i=0,done=false,lastBy=null;
+function el(t,a){const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function add(n){log.appendChild(n);log.scrollTop=log.scrollHeight;}
+function narr(t,by,showTag){const d=el('div',{class:'narr'});
+  if(by&&showTag){ const tag=el('span',{class:'ntag'}); tag.textContent=by; tag.style.color=spk(by).c; d.appendChild(tag); }
+  d.appendChild(document.createTextNode(t));add(d);}
+function newsBox(t){const d=el('div',{class:'news'});const tag=el('span',{class:'ntag'});tag.textContent='📻 뉴스 음성';
+  d.appendChild(tag);d.appendChild(document.createTextNode(t));add(d);}
+function dlg(name,text){const s=spk(name);const row=el('div',{class:'row '+s.side});const b=el('div',{class:'bubble'});b.style.borderColor=s.c;
+  const nm=el('div',{class:'name'});nm.style.color=s.c;nm.textContent=name;const tx=el('div',{class:'txt'});tx.textContent=text;
+  b.appendChild(nm);b.appendChild(tx);row.appendChild(b);add(row);}
+function epCard(title){const row=el('div',{class:'row C'});const c=el('div',{class:'epcard'});
+  const ne=el('div',{class:'ne'});ne.textContent='EPISODE 4';const ti=el('div',{class:'ti'});ti.textContent='['+title+']';
+  c.appendChild(ne);c.appendChild(ti);row.appendChild(c);add(row);}
+function advance(){
+  if(done)return;
+  if(i>=STORY.length){done=true;hint.style.display='none';return;}
+  const s=STORY[i];i++;
+  if(s.news!=null){ newsBox(s.news); lastBy=null; }
+  else if(s.ep!=null){ epCard(s.ep); done=true; hint.style.display='none'; }
+  else if(s.n!=null){ const show=(s.by&&s.by!==lastBy); narr(s.n,s.by,show); lastBy=s.by||null; }
+  else { dlg(s.s,s.t); lastBy=null; }
+}
+stage.addEventListener('click',e=>{if(e.target.closest('button'))return;advance();});
+advance();
+</script>
+</body>
+</html>
